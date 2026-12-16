@@ -37,7 +37,7 @@
     </article>
 
     <article class="card">
-      <h3>GrowthLoop: an MCP server for growth experiments</h3>
+      <h3>GrowthLoop: an MCP server for growth experiments <span class="tag">Live demo</span></h3>
       <p class="stack">Python · FastAPI · SQLAlchemy · PostgreSQL · MCP SDK · OAuth 2 · React 19 · TypeScript</p>
       <p>An AI assistant manages growth experiments through MCP, and a person reviews and edits the same data in a React dashboard.</p>
       <ul>
@@ -46,13 +46,14 @@
         <li><b>287 passing tests</b> (260 pytest, 27 Playwright end-to-end).</li>
       </ul>
       <div class="actions">
+        <a href="https://growthloop.YOUR-SUBDOMAIN.workers.dev/">Live dashboard</a>
         <a href="https://github.com/Longtsubemo/GrowthLoop">Source</a>
-        <span class="muted">Live demo coming soon</span>
       </div>
+      <p class="muted" style="margin-top:12px">Connect Claude to the live demo: add a custom connector with <code>https://growthloop.YOUR-SUBDOMAIN.workers.dev/mcp</code>, then ask it to plan an experiment. It shows up in the dashboard. Data resets nightly.</p>
     </article>
 
     <article class="card">
-      <h3>AI Career Copilot</h3>
+      <h3>AI Career Copilot <span class="tag">Live demo</span></h3>
       <p class="stack">Python · FastAPI · PostgreSQL · Google Gemini · React · TypeScript · Tauri</p>
       <p>A job-search assistant that finds openings on employer career pages, matches them to your resume and drafts cover letters grounded in both.</p>
       <ul>
@@ -62,12 +63,12 @@
         <li><b>1,200+ automated tests</b> and CI that checks backend, frontend and Docker image in under 2 minutes.</li>
       </ul>
       <div class="actions">
+        <a href="https://career-copilot-demo.YOUR-SUBDOMAIN.workers.dev/">Try it on a real job posting</a>
         <a href="https://github.com/Longtsubemo/ai-career-copilot">Source</a>
-        <span class="muted">Live demo coming soon</span>
       </div>
     </article>
   </main>
 
-  <footer>Hosted on Cloudflare Pages.</footer>
+  <footer>Hosted on Cloudflare Pages. The demos run on Cloudflare Workers with D1.</footer>
 </body>
 </html>
