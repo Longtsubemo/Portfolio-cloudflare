@@ -1,0 +1,5 @@
+# No COOP/COEP on purpose: with cross-origin isolation ONNX Runtime goes multi-threaded,
+# and that build hung at session start in testing (kokoro-js 1.2.1, ORT 1.22.0-dev).
+# shortcut: single-threaded wasm, revisit multi-threading when kokoro-js/ORT are upgraded.
+/vendor/*
+  Cache-Control: public, max-age=604800
