@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T16:41:15+00:00",
+  "title": "Design System: Longtsubemo Ngullie, portfolio",
+  "extensions": {
+    "colorMeta": {
+      "wall-green": {
+        "role": "primary",
+        "displayName": "Gallery Green",
+        "canonical": "#1f3a32",
+        "tonalRamp": [
+          "#1e2e29",
+          "#33544a",
+          "#467b6b",
+          "#58a48d",
+          "#7fb6a6",
+          "#a7c9bf",
+          "#ccded9",
+          "#f0f5f3"
+        ]
+      },
+      "wall-oxblood": {
+        "role": "primary",
+        "displayName": "Oxblood",
+        "canonical": "#5b2328",
+        "tonalRamp": [
+          "#321b1d",
+          "#5b2c30",
+          "#873a41",
+          "#b54650",
+          "#c3737a",
+          "#d19fa3",
+          "#e2c8ca",
+          "#f6efef"
+        ]
+      },
+      "wall-prussian": {
+        "role": "primary",
+        "displayName": "Prussian Blue",
+        "canonical": "#22304a",
+        "tonalRamp": [
+          "#1d2330",
+          "#303d57",
+          "#415780",
+          "#4f70ac",
+          "#7991bc",
+          "#a3b2cd",
+          "#cad2e0",
+          "#eff1f5"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Aged Brass",
+        "canonical": "#b8913a",
+        "tonalRamp": [
+          "#342b19",
+          "#5f4e28",
+          "#8d7234",
+          "#bf963d",
+          "#caad6c",
+          "#d6c39a",
+          "#e4dbc6",
+          "#f6f4ee"
+        ]
+      },
+      "brass-ink": {
+        "role": "secondary",
+        "displayName": "Brass Ink",
+        "canonical": "#7a5d1c",
+        "tonalRamp": [
+          "#372d16",
+          "#655022",
+          "#96752b",
+          "#cc9c2f",
+          "#d4b162",
+          "#dcc694",
+          "#e7dcc3",
+          "#f7f4ed"
+        ]
+      },
+      "brass-lit": {
+        "role": "secondary",
+        "displayName": "Lit Brass",
+        "canonical": "#d4ab52",
+        "tonalRamp": [
+          "#362c16",
+          "#634f23",
+          "#94742d",
+          "#c99933",
+          "#d1af64",
+          "#dac596",
+          "#e7dcc4",
+          "#f7f4ee"
+        ]
+      },
+      "vinyl": {
+        "role": "neutral",
+        "displayName": "Vinyl",
+        "canonical": "#f3f1ea",
+        "tonalRamp": [
+          "#2d2a1f",
+          "#524b35",
+          "#786e49",
+          "#a0915c",
+          "#b4a982",
+          "#c7c1a8",
+          "#dddacd",
+          "#f4f3f0"
+        ]
+      },
+      "vinyl-soft": {
+        "role": "neutral",
+        "displayName": "Vinyl Soft",
+        "canonical": "rgba(243, 241, 234, 0.78)",
+        "tonalRamp": [
+          "#2d2a1f",
+          "#524b35",
+          "#786e49",
+          "#a0915c",
+          "#b4a982",
+          "#c7c1a8",
+          "#dddacd",
+          "#f4f3f0"
+        ]
+      },
+      "stock": {
+        "role": "neutral",
+        "displayName": "Placard Stock",
+        "canonical": "#f7f6f1",
+        "tonalRamp": [
+          "#2d2b1f",
+          "#524d35",
+          "#787049",
+          "#a0945c",
+          "#b4ab82",
+          "#c7c2a8",
+          "#dddacd",
+          "#f4f4f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Label Ink",
+        "canonical": "#17191b",
+        "tonalRamp": [
+          "#242628",
+          "#3f4348",
+          "#5a6167",
+          "#747e88",
+          "#949ba2",
+          "#b3b8bd",
+          "#d3d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4a4d50",
+        "tonalRamp": [
+          "#252627",
+          "#414345",
+          "#5d6164",
+          "#797e83",
+          "#979b9e",
+          "#b6b8ba",
+          "#d4d5d6",
+          "#f2f2f3"
+        ]
+      },
+      "ink-lift": {
+        "role": "neutral",
+        "displayName": "Ink Lift",
+        "canonical": "#2c3033",
+        "tonalRamp": [
+          "#242728",
+          "#3f4447",
+          "#5a6167",
+          "#747f87",
+          "#949ca1",
+          "#b4b9bc",
+          "#d3d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d9d6cc",
+        "tonalRamp": [
+          "#2a2822",
+          "#4b483c",
+          "#6d6754",
+          "#90876b",
+          "#a8a28e",
+          "#c0bcb0",
+          "#d9d7d1",
+          "#f3f3f1"
+        ]
+      },
+      "bar-before": {
+        "role": "neutral",
+        "displayName": "Bar Before",
+        "canonical": "#e4e0d4",
+        "tonalRamp": [
+          "#2c2920",
+          "#504937",
+          "#746a4d",
+          "#9a8c61",
+          "#b0a586",
+          "#c5beab",
+          "#dcd8ce",
+          "#f4f3f1"
+        ]
+      },
+      "frame-black": {
+        "role": "neutral",
+        "displayName": "Frame Black",
+        "canonical": "#121414",
+        "tonalRamp": [
+          "#252828",
+          "#414646",
+          "#5c6565",
+          "#778484",
+          "#96a0a0",
+          "#b5bbbb",
+          "#d4d7d7",
+          "#f2f3f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The exhibition title on the entrance wall."
+      },
+      "exit-title": {
+        "displayName": "Exit Title",
+        "purpose": "'Get in touch' on the exit wall."
+      },
+      "exhibit-number": {
+        "displayName": "Exhibit Number",
+        "purpose": "Placard and floor-plan numbers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Project title on a placard."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "One-line statement under the title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Scale key, how-notes, captions, colophon."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Placard field names, status, plan title, You are here."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-on-wall",
+        "value": "0 1px 2px rgba(0,0,0,.25), 0 16px 36px -16px rgba(0,0,0,.5)",
+        "purpose": "Placards."
+      },
+      {
+        "name": "plan-on-wall",
+        "value": "0 1px 2px rgba(0,0,0,.25), 0 12px 32px -12px rgba(0,0,0,.45)",
+        "purpose": "Floor plan."
+      },
+      {
+        "name": "hung-frame",
+        "value": "0 2px 3px rgba(0,0,0,.3), 0 30px 60px -24px rgba(0,0,0,.6)",
+        "purpose": "Demo frame at rest."
+      },
+      {
+        "name": "lifted-frame",
+        "value": "0 2px 3px rgba(0,0,0,.3), 0 40px 70px -24px rgba(0,0,0,.7)",
+        "purpose": "Demo frame on hover, with translateY(-3px)."
+      },
+      {
+        "name": "bar-track",
+        "value": "inset 0 0 0 1px rgba(23,25,27,.28)",
+        "purpose": "Outline of the before length and its key swatch."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-gallery",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Every transition and the bar replay."
+      },
+      {
+        "name": "duration-button",
+        "value": "0.2s",
+        "purpose": "Plaque button ground and arrow."
+      },
+      {
+        "name": "duration-room",
+        "value": "0.25s",
+        "purpose": "Floor-plan room brightness on hover."
+      },
+      {
+        "name": "duration-frame",
+        "value": "0.35s",
+        "purpose": "Demo frame lift."
+      },
+      {
+        "name": "measure-replay",
+        "value": "1.4s, second bar delayed 0.15s",
+        "purpose": "Bars replay once from full length to their true ratio on first intersection; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Placard",
+      "kind": "card",
+      "refersTo": "placard",
+      "description": "Museum wall label; the only surface. Fixed field order.",
+      "html": "<article class='ds-placard'><p class='ds-placard-top'><span class='ds-no'>1</span><span class='ds-status'>On view</span></p><h2 class='ds-title'>Lilt</h2><p class='ds-sub'>Offline text-to-speech for Windows</p><p class='ds-credit'>Longtsubemo Ngullie, 2026</p><dl class='ds-fields'><dt>Medium</dt><dd>Python, ONNX Runtime</dd><dt>About</dt><dd>Speech on your own CPU, no network.</dd></dl></article>",
+      "css": ".ds-placard{font-family:Archivo,system-ui,sans-serif;background:#f7f6f1;color:#17191b;padding:32px;max-width:420px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 16px 36px -16px rgba(0,0,0,.5);line-height:1.55}.ds-placard p,.ds-placard h2,.ds-placard dl,.ds-placard dd{margin:0}.ds-placard-top{display:flex;justify-content:space-between;align-items:center}.ds-no{font-size:2.75rem;font-weight:800;font-stretch:72%;line-height:1;color:#7a5d1c;font-variant-numeric:tabular-nums}.ds-status{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4a4d50}.ds-title{margin-top:20px!important;font-size:2.25rem;font-weight:800;font-stretch:80%;line-height:1.05}.ds-sub{margin-top:4px!important;font-weight:500}.ds-credit{font-size:.9375rem;color:#4a4d50}.ds-fields{margin-top:24px!important;border-top:1px solid #d9d6cc}.ds-fields dt{padding-top:18px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4a4d50}.ds-fields dd{margin-top:4px;padding-bottom:18px;border-bottom:1px solid #d9d6cc}.ds-fields dd:last-of-type{border-bottom:0;padding-bottom:0}"
+    },
+    {
+      "name": "Plaque Button",
+      "kind": "button",
+      "refersTo": "plaque-button",
+      "description": "The primary On view action on each placard and on the floor plan.",
+      "html": "<a class='ds-plaque' href='#'>Try it in your browser <svg width='14' height='10' viewBox='0 0 14 10' aria-hidden='true'><path d='M0 5h12M8 1l4 4-4 4' fill='none' stroke='currentColor' stroke-width='1.6'/></svg></a>",
+      "css": ".ds-plaque{font-family:Archivo,system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;background:#17191b;color:#f7f6f1;text-decoration:none;font-weight:600;padding:14px 20px;transition:background .2s cubic-bezier(.16,1,.3,1)}.ds-plaque svg{transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-plaque:hover{background:#2c3033}.ds-plaque:hover svg{transform:translateX(3px)}.ds-plaque:focus-visible{outline:2px solid #b8913a;outline-offset:3px}.ds-plaque:active{background:#17191b}"
+    },
+    {
+      "name": "Measured Bars",
+      "kind": "custom",
+      "refersTo": "measured-bar",
+      "description": "Before/after on one shared scale; brass fill at the true ratio.",
+      "html": "<div class='ds-bars'><p class='ds-key'><span class='ds-sw ds-before'></span>before <span class='ds-sw ds-after'></span>after</p><div class='ds-row' style='--r:.0885'><span class='ds-lab'>Time to first audio</span><span class='ds-fig'><s>10.4 s</s> 0.92 s</span><span class='ds-bar'><span></span></span><span class='ds-how'>by streaming sentence chunks</span></div></div>",
+      "css": ".ds-bars{font-family:Archivo,system-ui,sans-serif;background:#f7f6f1;color:#17191b;padding:24px;max-width:380px}.ds-key{margin:0 0 12px;font-size:.8125rem;color:#4a4d50;display:flex;align-items:center;gap:6px}.ds-sw{display:inline-block;width:18px;height:8px}.ds-before,.ds-bar{background:#e4e0d4;box-shadow:inset 0 0 0 1px rgba(23,25,27,.28)}.ds-after{background:#b8913a;margin-left:10px}.ds-row{display:grid;grid-template-columns:1fr auto;row-gap:6px}.ds-lab{font-weight:600}.ds-fig{font-weight:700;font-variant-numeric:tabular-nums}.ds-fig s{font-weight:500;color:#4a4d50;margin-right:6px}.ds-bar{grid-column:1/-1;height:12px;position:relative}.ds-bar span{position:absolute;inset:0 auto 0 0;width:calc(var(--r)*100%);min-width:3px;background:#b8913a}.ds-how{grid-column:1/-1;font-size:.8125rem;color:#4a4d50}"
+    },
+    {
+      "name": "Floor Plan",
+      "kind": "nav",
+      "refersTo": "floor-plan",
+      "description": "Three painted rooms over a corridor; the site navigation.",
+      "html": "<nav class='ds-plan'><p class='ds-plan-title'>Floor plan <span>Bengaluru, 2026</span></p><div class='ds-building'><div class='ds-rooms'><a class='ds-room' style='background:#1f3a32' href='#'><span class='ds-rtop'><b>1</b><i>On view</i></span>Lilt</a><a class='ds-room' style='background:#5b2328' href='#'><span class='ds-rtop'><b>2</b><i>On view</i></span>GrowthLoop</a><a class='ds-room' style='background:#22304a' href='#'><span class='ds-rtop'><b>3</b><i>On view</i></span>Career Copilot</a></div><p class='ds-corridor'><span class='ds-here'>You are here</span></p></div></nav>",
+      "css": ".ds-plan{font-family:Archivo,system-ui,sans-serif;background:#f7f6f1;color:#17191b;padding:24px;max-width:440px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 12px 32px -12px rgba(0,0,0,.45)}.ds-plan p{margin:0}.ds-plan-title{display:flex;justify-content:space-between;font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid #d9d6cc}.ds-plan-title span{font-weight:500;color:#4a4d50;text-transform:none;letter-spacing:0}.ds-building{margin-top:20px;background:#17191b;padding:4px;display:grid;gap:4px}.ds-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.ds-room{position:relative;min-height:110px;padding:12px;color:#f3f1ea;text-decoration:none;font-weight:700;display:flex;flex-direction:column;transition:filter .25s cubic-bezier(.16,1,.3,1)}.ds-room::after{content:'';position:absolute;bottom:-4px;left:12px;width:30px;height:4px;background:#f7f6f1}.ds-room:hover{filter:brightness(1.18)}.ds-room:focus-visible{outline:2px solid #b8913a;outline-offset:3px}.ds-rtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:auto}.ds-rtop b{font-size:2rem;font-weight:800;font-stretch:72%;line-height:1;color:#d4ab52}.ds-rtop i{font-style:normal;font-size:.75rem;font-weight:600;color:rgba(243,241,234,.78)}.ds-corridor{position:relative;background:#f7f6f1;min-height:34px;display:flex;align-items:center;justify-content:center}.ds-corridor::after{content:'';position:absolute;bottom:-4px;left:50%;width:44px;margin-left:-22px;height:4px;background:#f7f6f1}.ds-here{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a5d1c;display:inline-flex;align-items:center;gap:6px}.ds-here::before{content:'';width:8px;height:8px;background:#7a5d1c;transform:rotate(45deg)}"
+    },
+    {
+      "name": "Demo Frame",
+      "kind": "custom",
+      "refersTo": "demo-frame",
+      "description": "Live demo hung in a black frame, laid out at real width and scaled to fit.",
+      "html": "<a class='ds-work' href='#'><span class='ds-frame'></span><span class='ds-cap'>Live view of the running demo</span></a>",
+      "css": ".ds-work{font-family:Archivo,system-ui,sans-serif;display:block;max-width:480px;text-decoration:none;background:#1f3a32;padding:24px}.ds-frame{display:block;aspect-ratio:16/10;background:#0d0f10;border:10px solid #121414;box-shadow:0 2px 3px rgba(0,0,0,.3),0 30px 60px -24px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}.ds-work:hover .ds-frame{transform:translateY(-3px);box-shadow:0 2px 3px rgba(0,0,0,.3),0 40px 70px -24px rgba(0,0,0,.7)}.ds-cap{display:block;margin-top:12px;font-size:.875rem;color:rgba(243,241,234,.78)}.ds-work:hover .ds-cap{color:#f3f1ea;text-decoration:underline}.ds-work:focus-visible{outline:2px solid #b8913a;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Small Gallery, Switched On",
+    "overview": "The site is a three-room gallery. Each room is painted its own wall colour, each work hangs in a dark frame as a live, running demo, and beside it a matte placard carries the museum label: exhibit number, title, medium, measured results, and what is on view. The floor plan at the entrance is the navigation. A visitor reads the title wall, sees the three rooms, reads one placard's measured bars, and walks through a door to the live work.\n\nThe world is built from gallery materials only: painted walls, vinyl lettering, card stock, label ink, aged brass, black frames. There is one surface (the placard stock) and everything else is wall. It refuses the category default of a dark developer hero over a row of rounded cards.\n\nClaims are shown as measurements. A bar's length is the true after/before ratio on one shared scale, and every number carries a line saying how it was measured.",
+    "keyCharacteristics": [
+      "One painted wall per room (green, oxblood, prussian blue), keyed between the floor plan and the room itself.",
+      "Off-white placards are the only surface; square corners, hairline shadow like card on a wall.",
+      "Every placard uses the same fields in the same order.",
+      "Condensed, heavy Archivo for titles and numbers; plain Archivo for reading.",
+      "Brass marks numbers and measurements, never decoration."
+    ],
+    "rules": [
+      {
+        "name": "The One Wall per Room Rule",
+        "body": "Each room owns one wall colour, used both for its section ground and for its room on the floor plan; a new room gets a new wall, never a shared one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Means Measured Rule",
+        "body": "Brass appears only on exhibit/room numbers, measured bars, the \"You are here\" marker, and focus/selection; if brass is decorating something that is not counted or located, remove it.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Surface Rule",
+        "body": "Placard Stock is the only surface; nothing on a wall is tinted, glassed, or carded except a placard or the floor plan.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed for Naming Rule",
+        "body": "Condensed widths (72-80%) are for names and numbers only; anything read as a sentence stays at 100% width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hung, Not Floating Rule",
+        "body": "Every shadow sits below its object with a short contact line; no glows, no coloured shadows, no hard offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give each room its own wall colour and use the same colour for that room on the floor plan.",
+      "**Do** keep every placard's fields in the order exhibit number, title, Medium, About, Measured, On view.",
+      "**Do** draw before/after metrics as bars on one shared scale, with the brass fill at the true after/before ratio and a \"how\" line under each.",
+      "**Do** keep every corner square (0px) and every shadow a contact line plus a soft drop below.",
+      "**Do** run names and numbers in condensed Archivo (width 72-80%, weight 800) and sentences at normal width.",
+      "**Do** show live work at its real layout width (1200 desktop, 390 phones), scaled into the frame."
+    ],
+    "donts": [
+      "**Don't** use rounded cards, glass, gradients, or a dark developer hero over a card row.",
+      "**Don't** use brass for decoration; it marks numbers, measurements, location, and focus only.",
+      "**Don't** add status dots, pills, or badges; \"On view\" is label text.",
+      "**Don't** nest boxes inside a placard; instructions are plain text inside their field.",
+      "**Don't** add motion beyond the one bar replay and hover responses, and never without the reduced-motion fallback.",
+      "**Don't** add a second surface colour; anything not on a placard or the floor plan sits on the wall."
+    ]
+  }
+}

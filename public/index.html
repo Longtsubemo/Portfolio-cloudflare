@@ -3,72 +3,194 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Longtsubemo Ngullie: Projects</title>
-  <meta name="description" content="Software projects by Longtsubemo Ngullie: an offline text-to-speech app, an MCP server for growth experiments, and an AI job-search assistant.">
-  <link rel="stylesheet" href="/assets/style.css">
+  <title>Longtsubemo Ngullie: AI engineer</title>
+  <meta name="description" content="Longtsubemo Ngullie, AI engineer in Bengaluru. Three live projects: an offline text-to-speech app, an MCP server for growth experiments, and an AI job-search assistant.">
+  <meta name="theme-color" content="#1f3a32">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
-  <header>
-    <h1>Longtsubemo Ngullie</h1>
-    <p class="muted">Software engineer. I build full-stack apps, AI tooling and offline desktop software, and I measure what I ship.</p>
-    <div class="links">
-      <a href="https://github.com/Longtsubemo">GitHub</a>
+  <a class="skip" href="#room-1">Skip to the projects</a>
+
+  <header class="entrance">
+    <div class="entrance-inner">
+      <div class="title-wall">
+        <h1>Longtsubemo<br>Ngullie</h1>
+        <p class="statement">AI engineer. Working software, measured.</p>
+        <p class="intro">About a year building LLM agents and workflows, fine-tuning small models, and shipping the backends around them. Three projects are on view below, and every one of them is running.</p>
+        <ul class="contact" aria-label="Contact">
+          <li><a href="mailto:longtsu59@gmail.com">longtsu59@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/longtsubemo-ngullie-b722662a8">LinkedIn</a></li>
+          <li><a href="https://github.com/Longtsubemo">GitHub</a></li>
+          <li><a href="/Longtsubemo_Ngullie_Resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </div>
+
+      <nav class="plan" aria-label="Projects">
+        <p class="plan-title">Floor plan <span>Bengaluru, 2026</span></p>
+        <div class="building">
+        <ol class="rooms">
+          <li class="room room-1"><a href="#room-1"><span class="room-top"><span class="room-no">1</span><span class="on-view">On view</span></span><span class="room-name">Lilt</span><span class="room-what">Offline speech</span></a></li>
+          <li class="room room-2"><a href="#room-2"><span class="room-top"><span class="room-no">2</span><span class="on-view">On view</span></span><span class="room-name">GrowthLoop</span><span class="room-what">MCP server</span></a></li>
+          <li class="room room-3"><a href="#room-3"><span class="room-top"><span class="room-no">3</span><span class="on-view">On view</span></span><span class="room-name">Career Copilot</span><span class="room-what">Gemini agents</span></a></li>
+        </ol>
+        <p class="corridor"><span class="here">You are here</span></p>
+        </div>
+        <a class="plaque-button" href="/lilt/">Try Lilt in your browser</a>
+      </nav>
     </div>
   </header>
 
   <main>
-    <h2>Projects</h2>
-
-    <article class="card">
-      <h3>Lilt: offline text-to-speech <span class="tag">Live demo</span></h3>
-      <p class="stack">Python · PySide6 · ONNX Runtime · Kokoro-82M · PyInstaller · Inno Setup</p>
-      <p>A Windows desktop app that turns text into natural speech on the user's own CPU, with no account, server or network calls.</p>
-      <ul>
-        <li>Narrates 1,000-word documents <b>3.5× faster than real time</b> on a laptop CPU.</li>
-        <li>Cut time to first audio from <b>10.4 s to 0.92 s</b> by streaming sentence chunks while later ones generate.</li>
-        <li>Cut idle memory <b>81% (699 → 131 MB)</b> by loading the model on the first keystroke.</li>
-        <li>A socket-blocked test proves <b>zero network calls</b>. A Whisper round-trip check measured <b>2.4% WER</b> over 100 sentences.</li>
-      </ul>
-      <div class="actions">
-        <a href="/lilt/">Try it in your browser</a>
-        <a href="https://github.com/Longtsubemo/TTS-desktop/releases/latest">Windows download</a>
-        <a href="https://github.com/Longtsubemo/TTS-desktop">Source</a>
+    <section class="exhibit room-1" id="room-1" aria-labelledby="t1">
+      <div class="exhibit-inner">
+        <a class="work" href="/lilt/" aria-label="Open the live Lilt demo">
+          <span class="frame"><iframe src="/lilt/" title="Live view of the Lilt demo" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+          <span class="work-caption">Live view of the running demo</span>
+        </a>
+        <article class="placard">
+          <p class="exhibit-no"><span class="no">1</span><span class="status">On view</span></p>
+          <h2 id="t1">Lilt</h2>
+          <p class="subtitle">Offline text-to-speech for Windows</p>
+          <p class="credit">Longtsubemo Ngullie, 2026</p>
+          <dl class="fields">
+            <dt>Medium</dt>
+            <dd>Python, PySide6, ONNX Runtime, Kokoro-82M, PyInstaller, Inno Setup</dd>
+            <dt>About</dt>
+            <dd>A desktop app that turns text into natural speech on the user's own CPU, with no account, server or network calls. The browser version runs the same model on your device.</dd>
+            <dt>Measured</dt>
+            <dd>
+              <p class="scale-key">One scale: before is the full length.</p>
+              <p class="scale-key key-row"><span class="key-pair"><span class="key before"></span>before</span> <span class="key-pair"><span class="key after"></span>after</span></p>
+              <ul class="bars">
+                <li style="--r: 0.0885">
+                  <span class="bar-label">Time to first audio</span>
+                  <span class="bar-figures"><s>10.4 s</s> 0.92 s</span>
+                  <span class="bar" aria-hidden="true"><span></span></span>
+                  <span class="how">by streaming sentence chunks while later ones generate</span>
+                </li>
+                <li style="--r: 0.1874">
+                  <span class="bar-label">Idle memory</span>
+                  <span class="bar-figures"><s>699 MB</s> 131 MB</span>
+                  <span class="bar" aria-hidden="true"><span></span></span>
+                  <span class="how">by loading the model on the first keystroke</span>
+                </li>
+              </ul>
+              <ul class="facts">
+                <li><b>3.5×</b> faster than real time <span class="how">a 1,000-word document on a laptop CPU</span></li>
+                <li><b>0</b> network calls <span class="how">proven by a socket-blocked test</span></li>
+                <li><b>2.4%</b> word error rate <span class="how">Whisper round-trip check over 100 sentences</span></li>
+              </ul>
+            </dd>
+            <dt>On view</dt>
+            <dd class="actions">
+              <a class="primary" href="/lilt/">Try it in your browser</a>
+              <a href="https://github.com/Longtsubemo/TTS-desktop/releases/latest">Windows download</a>
+              <a href="https://github.com/Longtsubemo/TTS-desktop">Source</a>
+            </dd>
+          </dl>
+        </article>
       </div>
-    </article>
+    </section>
 
-    <article class="card">
-      <h3>GrowthLoop: an MCP server for growth experiments <span class="tag">Live demo</span></h3>
-      <p class="stack">Python · FastAPI · SQLAlchemy · PostgreSQL · MCP SDK · OAuth 2 · React 19 · TypeScript</p>
-      <p>An AI assistant manages growth experiments through MCP, and a person reviews and edits the same data in a React dashboard.</p>
-      <ul>
-        <li>7 MCP tools over stdio and OAuth-protected Streamable HTTP (PKCE, dynamic client registration, hashed short-lived tokens).</li>
-        <li>One shared service layer behind <b>100%</b> of REST endpoints and MCP tools, so both return the same JSON.</li>
-        <li><b>287 passing tests</b> (260 pytest, 27 Playwright end-to-end).</li>
-      </ul>
-      <div class="actions">
-        <a href="https://growthloop.randomtools.workers.dev/">Live dashboard</a>
-        <a href="https://github.com/Longtsubemo/GrowthLoop">Source</a>
+    <section class="exhibit room-2" id="room-2" aria-labelledby="t2">
+      <div class="exhibit-inner">
+        <a class="work" href="https://growthloop.randomtools.workers.dev/" aria-label="Open the live GrowthLoop dashboard">
+          <span class="frame"><iframe src="https://growthloop.randomtools.workers.dev/" title="Live view of the GrowthLoop dashboard" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+          <span class="work-caption">Live view of the running dashboard</span>
+        </a>
+        <article class="placard">
+          <p class="exhibit-no"><span class="no">2</span><span class="status">On view</span></p>
+          <h2 id="t2">GrowthLoop</h2>
+          <p class="subtitle">An MCP server for growth experiments</p>
+          <p class="credit">Longtsubemo Ngullie, 2026</p>
+          <dl class="fields">
+            <dt>Medium</dt>
+            <dd>Python, FastAPI, SQLAlchemy, PostgreSQL, MCP SDK, OAuth 2, React 19, TypeScript</dd>
+            <dt>About</dt>
+            <dd>An AI assistant manages growth experiments through MCP, and a person reviews and edits the same data in a React dashboard.</dd>
+            <dt>Measured</dt>
+            <dd>
+              <ul class="facts">
+                <li><b>7</b> MCP tools <span class="how">over stdio and OAuth-protected Streamable HTTP, with PKCE, dynamic client registration and hashed short-lived tokens</span></li>
+                <li><b>100%</b> of REST endpoints and MCP tools on one service layer <span class="how">so both return the same JSON</span></li>
+                <li><b>287</b> passing tests <span class="how">260 pytest, 27 Playwright end-to-end</span></li>
+              </ul>
+            </dd>
+            <dt>On view</dt>
+            <dd class="actions">
+              <a class="primary" href="https://growthloop.randomtools.workers.dev/">Open the live dashboard</a>
+              <a href="https://github.com/Longtsubemo/GrowthLoop">Source</a>
+              <span class="connect">To connect Claude, add a custom connector with <code>https://growthloop.randomtools.workers.dev/mcp</code> and ask it to plan an experiment; it appears in the dashboard. Data resets nightly.</span>
+            </dd>
+          </dl>
+        </article>
       </div>
-      <p class="muted" style="margin-top:12px">Connect Claude to the live demo: add a custom connector with <code>https://growthloop.randomtools.workers.dev/mcp</code>, then ask it to plan an experiment. It shows up in the dashboard. Data resets nightly.</p>
-    </article>
+    </section>
 
-    <article class="card">
-      <h3>AI Career Copilot <span class="tag">Live demo</span></h3>
-      <p class="stack">Python · FastAPI · PostgreSQL · Google Gemini · React · TypeScript · Tauri</p>
-      <p>A job-search assistant that finds openings on employer career pages, matches them to your resume and drafts cover letters grounded in both.</p>
-      <ul>
-        <li>4 Gemini-powered agents for discovery, job analysis, resume matching and cover letters.</li>
-        <li>A persistent agent runtime with retries, duplicate protection and versioned prompts, so every AI result traces back to its inputs.</li>
-        <li>Discovery across 4 applicant-tracking systems that rejects multi-job and closed listings before saving.</li>
-        <li><b>1,200+ automated tests</b> and CI that checks backend, frontend and Docker image in under 2 minutes.</li>
-      </ul>
-      <div class="actions">
-        <a href="https://career-copilot-demo.randomtools.workers.dev/">Try it on a real job posting</a>
-        <a href="https://github.com/Longtsubemo/ai-career-copilot">Source</a>
+    <section class="exhibit room-3" id="room-3" aria-labelledby="t3">
+      <div class="exhibit-inner">
+        <a class="work" href="https://career-copilot-demo.randomtools.workers.dev/" aria-label="Open the live AI Career Copilot demo">
+          <span class="frame"><iframe src="https://career-copilot-demo.randomtools.workers.dev/" title="Live view of the AI Career Copilot demo" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>
+          <span class="work-caption">Live view of the running demo</span>
+        </a>
+        <article class="placard">
+          <p class="exhibit-no"><span class="no">3</span><span class="status">On view</span></p>
+          <h2 id="t3">AI Career Copilot</h2>
+          <p class="subtitle">A job-search assistant built on Gemini agents</p>
+          <p class="credit">Longtsubemo Ngullie, 2026</p>
+          <dl class="fields">
+            <dt>Medium</dt>
+            <dd>Python, FastAPI, PostgreSQL, Google Gemini, React, TypeScript, Tauri</dd>
+            <dt>About</dt>
+            <dd>Finds openings on employer career pages, matches them to your resume and drafts cover letters grounded in both. The live demo runs the analysis, matching and cover-letter agents on real job postings.</dd>
+            <dt>Measured</dt>
+            <dd>
+              <ul class="facts">
+                <li><b>4</b> Gemini agents <span class="how">discovery, job analysis, resume matching and cover letters</span></li>
+                <li><b>4</b> applicant-tracking systems <span class="how">discovery rejects multi-job and closed listings before saving</span></li>
+                <li><b>1,200+</b> automated tests <span class="how">CI checks backend, frontend and Docker image in under 2 minutes</span></li>
+              </ul>
+            </dd>
+            <dt>On view</dt>
+            <dd class="actions">
+              <a class="primary" href="https://career-copilot-demo.randomtools.workers.dev/">Try it on a real job posting</a>
+              <a href="https://github.com/Longtsubemo/ai-career-copilot">Source</a>
+            </dd>
+          </dl>
+        </article>
       </div>
-    </article>
+    </section>
   </main>
 
-  <footer>Hosted on Cloudflare Pages. The demos run on Cloudflare Workers with D1.</footer>
+  <footer class="exit">
+    <div class="exit-inner">
+      <h2>Get in touch</h2>
+      <p class="exit-mail"><a href="mailto:longtsu59@gmail.com">longtsu59@gmail.com</a></p>
+      <ul class="contact" aria-label="More ways to reach me">
+        <li><a href="https://www.linkedin.com/in/longtsubemo-ngullie-b722662a8">LinkedIn</a></li>
+        <li><a href="https://github.com/Longtsubemo">GitHub</a></li>
+        <li><a href="/Longtsubemo_Ngullie_Resume.pdf">Resume (PDF)</a></li>
+      </ul>
+      <p class="colophon">Hosted on Cloudflare Pages. The demos run on Cloudflare Workers with D1 and R2.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Bars rest at their true length; as they first enter the viewport they replay once from "before" down to "after".
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("measure"); io.unobserve(e.target); }
+      }, { threshold: 0 });
+      document.querySelectorAll(".bars").forEach((el) => io.observe(el));
+    }
+    // Each demo is laid out at its own real width (set in CSS) and scaled to fit its frame.
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver((entries) => {
+        for (const e of entries) e.target.style.setProperty("--s", e.target.clientWidth / parseFloat(getComputedStyle(e.target).getPropertyValue("--layout")));
+      });
+      document.querySelectorAll(".frame").forEach((f) => ro.observe(f));
+    }
+  </script>
 </body>
 </html>
