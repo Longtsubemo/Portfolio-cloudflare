@@ -1,0 +1,51 @@
+/* Lilt room: the home page's gallery (home.css) plus the demo's controls. */
+
+.room-entrance { padding: calc(var(--grid) * 6) 0 calc(var(--grid) * 4); }
+.back { font-weight: 500; }
+.room-entrance h1 { margin-top: calc(var(--grid) * 5); }
+.room-entrance .intro { max-width: 60ch; }
+
+.room-page .exhibit { padding: calc(var(--grid) * 6) 0; }
+.room-page .exhibit.app { padding-bottom: calc(var(--grid) * 12); }
+.room-page .exhibit.app .exhibit-inner { align-items: start; }
+.room-page .exhibit + .exhibit { border-top: 1px solid rgba(243,241,234,.08); padding-top: calc(var(--grid) * 12); }
+figure.work { margin: 0; }
+
+/* The console placard holds the live controls. */
+.console .fields dt label { cursor: pointer; }
+textarea, select, button { font: inherit; color: inherit; }
+textarea {
+  display: block; width: 100%; min-height: 9.5rem; padding: 12px 14px; resize: vertical;
+  background: var(--stock); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 0; line-height: 1.5;
+}
+select { padding: 12px 14px; background: var(--stock); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 0; }
+textarea:hover, select:hover { border-color: var(--ink); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.controls select { flex: 1 1 14rem; }
+button.plaque-button { margin: 0; width: auto; border: 0; cursor: pointer; }
+.quiet-button { padding: 13px 18px; background: transparent; color: var(--ink); border: 1px solid var(--ink); font-weight: 600; cursor: pointer; }
+.quiet-button:hover:not(:disabled) { background: rgba(23,25,27,.06); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.plaque-button:disabled::after { transform: none; }
+.controls .how { flex-basis: 100%; font-size: 0.875rem; }
+progress { flex-basis: 100%; width: 100%; height: 12px; appearance: none; border: 0; background: #e4e0d4; box-shadow: inset 0 0 0 1px rgba(23,25,27,.28); }
+progress::-webkit-progress-bar { background: #e4e0d4; }
+progress::-webkit-progress-value { background: var(--brass); }
+progress::-moz-progress-bar { background: var(--brass); }
+.run b { display: inline-block; min-width: 3.5ch; }
+
+/* Wall text: lettering straight on the wall, no surface. */
+.wall-text { padding-top: calc(var(--grid) * 2); }
+.wall-text h2 { font-weight: 800; font-stretch: 80%; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.05; text-wrap: balance; }
+.wall-text dl { margin: calc(var(--grid) * 3) 0 0; }
+.wall-text dt { margin-top: calc(var(--grid) * 2.5); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vinyl-soft); }
+.wall-text dd { margin-top: 4px; max-width: 46ch; }
+
+.frame.still { aspect-ratio: 820 / 538; }
+.frame.still img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.method { margin-top: calc(var(--grid) * 2); }
+
+@media (max-width: 560px) {
+  .frame.still { aspect-ratio: 820 / 538; }
+  .controls button { flex: 1 1 auto; }
+}

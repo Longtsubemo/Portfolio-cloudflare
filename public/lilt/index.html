@@ -5,64 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lilt in your browser: offline text-to-speech demo</title>
   <meta name="description" content="Kokoro-82M text-to-speech running entirely in your browser. The same model family as the Lilt desktop app.">
-  <link rel="stylesheet" href="/assets/style.css">
+  <meta name="theme-color" content="#1f3a32">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/lilt.css">
 </head>
-<body>
-  <header>
-    <p><a href="/">← All projects</a></p>
-    <h1>Lilt, in your browser</h1>
-    <p class="muted">Lilt is an offline Windows text-to-speech app. This page runs the same Kokoro-82M model on your own device with WebAssembly. Your text never leaves your browser, and there is no server doing the speech.</p>
+<body class="room-page">
+  <header class="room-entrance">
+    <div class="exit-inner">
+      <p class="back"><a href="/#room-1">Back to the floor plan</a></p>
+      <h1>Lilt</h1>
+      <p class="statement">Offline text-to-speech, running in your browser.</p>
+      <p class="intro">Lilt is an offline Windows text-to-speech app. This page runs the same Kokoro-82M model on your own device with WebAssembly. Your text never leaves your browser, and no server does the speech.</p>
+    </div>
   </header>
 
   <main>
-    <h2>Try it</h2>
-    <label for="text">Text to speak</label>
-    <textarea id="text">Hello! This voice is made on your own device. The first sentence starts playing while the rest are still being generated.</textarea>
-    <div class="row">
-      <label for="voice">Voice</label>
-      <select id="voice">
-        <option value="af_heart">Heart (US, female)</option>
-        <option value="af_bella">Bella (US, female)</option>
-        <option value="am_michael">Michael (US, male)</option>
-        <option value="am_fenrir">Fenrir (US, male)</option>
-        <option value="bf_emma">Emma (UK, female)</option>
-        <option value="bm_george">George (UK, male)</option>
-      </select>
-      <button id="speak">Speak</button>
-      <button id="stop" type="button" disabled>Stop</button>
-    </div>
-    <p id="status" class="muted" role="status" aria-live="polite">The model (about 88 MB) downloads on your first click and is cached after that.</p>
-    <progress id="progress" max="100" value="0" hidden></progress>
+    <section class="exhibit room-1" aria-labelledby="try">
+      <div class="exhibit-inner">
+        <article class="placard console">
+          <p class="exhibit-no"><span class="no">1.1</span><span class="status">On view</span></p>
+          <h2 id="try">Try it</h2>
+          <p class="subtitle">Type anything, pick a voice, press Speak.</p>
+          <dl class="fields">
+            <dt><label for="text">Text to speak</label></dt>
+            <dd><textarea id="text">Hello! This voice is made on your own device. The first sentence starts playing while the rest are still being generated.</textarea></dd>
+            <dt><label for="voice">Voice</label></dt>
+            <dd class="controls">
+              <select id="voice">
+                <option value="af_heart">Heart (US, female)</option>
+                <option value="af_bella">Bella (US, female)</option>
+                <option value="am_michael">Michael (US, male)</option>
+                <option value="am_fenrir">Fenrir (US, male)</option>
+                <option value="bf_emma">Emma (UK, female)</option>
+                <option value="bm_george">George (UK, male)</option>
+              </select>
+              <button id="speak" class="plaque-button">Speak</button>
+              <button id="stop" class="quiet-button" type="button" disabled>Stop</button>
+              <p id="status" class="how" role="status" aria-live="polite">The model (about 88 MB) downloads on your first click and is cached after that.</p>
+              <progress id="progress" max="100" value="0" hidden></progress>
+            </dd>
+            <dt>Measured on your device</dt>
+            <dd>
+              <ul class="facts run" aria-label="Measurements from this run">
+                <li><b id="m-load">–</b> model load <span class="how">download and start-up, first run only</span></li>
+                <li><b id="m-first">–</b> to first audio <span class="how">from the model being ready to the first sound</span></li>
+                <li><b id="m-rtf">–</b> speed vs real time <span class="how">seconds of audio per second of generation</span></li>
+              </ul>
+            </dd>
+          </dl>
+        </article>
 
-    <div class="stats" aria-label="Measurements from this run">
-      <div class="stat"><b id="m-load">–</b><span>model load</span></div>
-      <div class="stat"><b id="m-first">–</b><span>click → first audio</span></div>
-      <div class="stat"><b id="m-rtf">–</b><span>speed vs real time</span></div>
-    </div>
+        <aside class="wall-text" aria-labelledby="differs">
+          <h2 id="differs">How this page differs from the app</h2>
+          <dl>
+            <dt>Model size</dt>
+            <dd>The browser uses the 8-bit quantized model (88 MB). The app uses the full-precision model (326 MB), which sounds a little cleaner.</dd>
+            <dt>Pronunciation</dt>
+            <dd>This page converts text to phonemes with eSpeak. The app uses a vendored, English-only Misaki dictionary with no eSpeak fallback, so some words come out differently.</dd>
+            <dt>Speed</dt>
+            <dd>WebAssembly is slower than native ONNX Runtime. The numbers under Try it are from your device, in this browser.</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
 
-    <h2>How this differs from the desktop app</h2>
-    <ul>
-      <li><b>Model size:</b> the browser uses the 8-bit quantized model (88 MB). The app uses the full-precision model (326 MB), which sounds a little cleaner.</li>
-      <li><b>Pronunciation:</b> this page converts text to phonemes with eSpeak. The app uses a vendored, English-only Misaki dictionary with no eSpeak fallback, so some words come out differently.</li>
-      <li><b>Speed:</b> WebAssembly is slower than native ONNX Runtime. The numbers above are from your device, in this browser.</li>
-    </ul>
-
-    <h2>The desktop app</h2>
-    <img src="/lilt/lilt-demo.gif" alt="The Lilt desktop app: typing a passage, creating audio and playing it back" width="720">
-    <div class="stats">
-      <div class="stat"><b>0.92 s</b><span>click → audible, 100 words</span></div>
-      <div class="stat"><b>3.5×</b><span>real time, 1,000 words</span></div>
-      <div class="stat"><b>131 MB</b><span>idle memory</span></div>
-      <div class="stat"><b>0</b><span>network calls (tested)</span></div>
-    </div>
-    <p class="muted">Measured on an Intel i7-11800H laptop, CPU only, median of 3 runs.</p>
-    <div class="actions">
-      <a href="https://github.com/Longtsubemo/TTS-desktop/releases/latest">Download for Windows (385 MB installer)</a>
-      <a href="https://github.com/Longtsubemo/TTS-desktop">Source on GitHub</a>
-    </div>
+    <section class="exhibit room-1 app" aria-labelledby="app">
+      <div class="exhibit-inner">
+        <figure class="work">
+          <span class="frame still"><img src="/lilt/lilt-demo.gif" alt="The Lilt desktop app: typing a passage, creating audio and playing it back" width="820" height="538"></span>
+          <figcaption class="work-caption">The desktop app, recorded on Windows</figcaption>
+        </figure>
+        <article class="placard">
+          <p class="exhibit-no"><span class="no">1.2</span><span class="status">Windows</span></p>
+          <h2 id="app">The desktop app</h2>
+          <p class="subtitle">Offline text-to-speech for Windows</p>
+          <p class="credit">Longtsubemo Ngullie, 2026</p>
+          <dl class="fields">
+            <dt>Medium</dt>
+            <dd>Python, PySide6, ONNX Runtime, Kokoro-82M, PyInstaller, Inno Setup</dd>
+            <dt>Measured</dt>
+            <dd>
+              <p class="scale-key">One scale: before is the full length.</p>
+              <p class="scale-key key-row"><span class="key-pair"><span class="key before"></span>before</span> <span class="key-pair"><span class="key after"></span>after</span></p>
+              <ul class="bars">
+                <li style="--r: 0.0885">
+                  <span class="bar-label">Click to audible, 100 words</span>
+                  <span class="bar-figures"><s>10.4 s</s> 0.92 s</span>
+                  <span class="bar" aria-hidden="true"><span></span></span>
+                  <span class="how">by streaming sentence chunks while later ones generate</span>
+                </li>
+                <li style="--r: 0.1874">
+                  <span class="bar-label">Idle memory</span>
+                  <span class="bar-figures"><s>699 MB</s> 131 MB</span>
+                  <span class="bar" aria-hidden="true"><span></span></span>
+                  <span class="how">by loading the model on the first keystroke</span>
+                </li>
+              </ul>
+              <ul class="facts">
+                <li><b>3.5×</b> faster than real time <span class="how">a 1,000-word document</span></li>
+                <li><b>0</b> network calls <span class="how">proven by a socket-blocked test</span></li>
+              </ul>
+              <p class="how method">Measured on an Intel i7-11800H laptop, CPU only, median of 3 runs.</p>
+            </dd>
+            <dt>On view</dt>
+            <dd class="actions">
+              <a class="primary" href="https://github.com/Longtsubemo/TTS-desktop/releases/latest">Download for Windows</a>
+              <a href="https://github.com/Longtsubemo/TTS-desktop">Source</a>
+              <span class="connect">The installer is 385 MB, because it bundles the full model.</span>
+            </dd>
+          </dl>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer>Model: Kokoro-82M (Apache-2.0) via kokoro-js. Hosted on Cloudflare Pages and R2.</footer>
+  <footer class="exit">
+    <div class="exit-inner">
+      <p class="exit-mail"><a href="/">See the other two rooms</a></p>
+      <p class="colophon">Model: Kokoro-82M (Apache-2.0) via kokoro-js. Hosted on Cloudflare Pages and R2.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Same bar moment as the home page: rest at the true ratio, replay once on first view.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("measure"); io.unobserve(e.target); }
+      }, { threshold: 0 });
+      document.querySelectorAll(".bars").forEach((el) => io.observe(el));
+    }
+  </script>
   <script type="module" src="/lilt/lilt.js"></script>
 </body>
 </html>

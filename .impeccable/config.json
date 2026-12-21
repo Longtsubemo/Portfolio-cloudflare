@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/lilt/index.html"
+        ],
+        "createdAt": "2026-12-18T16:50:44.772Z",
+        "reason": "Voice/controls field keeps the shared 18px field padding above its divider; verified in desktop and 390px captures. Flag comes from the hidden progress bar."
+      }
+    ]
+  }
+}
