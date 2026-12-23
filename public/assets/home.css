@@ -183,6 +183,15 @@ h1 {
 .connect { flex-basis: 100%; font-size: 0.875rem; font-weight: 400; color: var(--ink-soft); }
 code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.85em; color: var(--ink); word-break: break-all; }
 
+/* ---------- Experience: lettered straight on the entrance wall ---------- */
+.experience { background: var(--wall-1); padding: calc(var(--grid) * 14) 0; }
+.experience-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--grid) * 7); align-items: start; }
+.experience h2 { font-weight: 800; font-stretch: 72%; text-transform: uppercase; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.95; }
+.roles { display: grid; gap: calc(var(--grid) * 5); }
+.roles h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 500; line-height: 1.2; }
+.dates { margin-top: 4px; font-size: 0.875rem; color: var(--vinyl-soft); }
+.roles ul { margin-top: calc(var(--grid) * 2); padding-left: 1.1em; list-style: disc; display: grid; gap: var(--grid); max-width: 65ch; }
+
 /* ---------- Exit ---------- */
 .exit { background: var(--ink); color: var(--vinyl); padding: calc(var(--grid) * 14) 0 calc(var(--grid) * 6); }
 .exit-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
@@ -194,8 +203,8 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .entrance { min-height: auto; padding-top: calc(var(--grid) * 8); }
-  .entrance-inner, .exhibit-inner { grid-template-columns: 1fr; gap: calc(var(--grid) * 5); }
-  .exhibit { padding: calc(var(--grid) * 9) 0; }
+  .entrance-inner, .exhibit-inner, .experience-inner { grid-template-columns: 1fr; gap: calc(var(--grid) * 5); }
+  .exhibit, .experience { padding: calc(var(--grid) * 9) 0; }
   .exhibit:nth-of-type(even) .work { order: 0; }
   .exhibit:nth-of-type(even) .exhibit-inner { grid-template-columns: 1fr; }
   .work { position: static; }

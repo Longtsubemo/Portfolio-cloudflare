@@ -215,6 +215,9 @@ Every corner is square (0px): placards, plan, buttons, frames, bars, key swatche
 ### Demo Frame
 *The work itself, running.* A 16:10 window (9:13 on phones) with a 10px Frame Black moulding (8px on phones) and #0d0f10 mat. The demo iframe is laid out at its real width (`--layout`: 1200 desktop, 390 phones) and scaled to the frame by `--s`, which a ResizeObserver sets to frame width / layout. The iframe is non-interactive and hidden from assistive tech; the whole frame is one link to the live demo, with a Vinyl Soft caption that underlines on hover.
 
+### Experience Wall
+Work history lettered straight on the gallery-green wall, with no placard: condensed uppercase title and employer at left (5fr), roles at right (7fr) with Statement titles, Small dates and plain bullets. Approximate results stay as text; bars are only for exact measurements.
+
 ### Links and Focus
 Links inherit colour with a 1px underline offset 0.22em, thickening to 2px on hover. Focus is a 2px Aged Brass outline offset 3px everywhere. Selection is brass on ink.
 

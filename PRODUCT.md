@@ -39,8 +39,8 @@ Measured project facts (from each project's RESUME_METRICS / README):
   287 passing tests (260 pytest, 27 Playwright).
 - AI Career Copilot: 4 Gemini agents; persistent agent runtime with versioned prompts; discovery across
   4 ATS; 1,200+ automated tests; CI under 2 minutes.
-- Live demos for all three. No testimonials, employers, photos or press exist: do not invent any.
-- Open: email address, LinkedIn URL and resume PDF are to be supplied by the user.
+- Employment at Hypergro.ai (Aug 2025 to Jul 2026), from the resume PDF: state its claims as written there.
+- Live demos for all three. No testimonials, photos or press exist: do not invent any.
 
 ## Product Principles
 1. Proof over adjectives: lead with measured numbers and live demos, never unverifiable claims.

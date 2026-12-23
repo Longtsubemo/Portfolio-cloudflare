@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const speakBtn = $("speak"), stopBtn = $("stop"), status = $("status"), progress = $("progress");
 
-const worker = new Worker("/lilt/worker.js", { type: "module" });
+let worker = null; // started on the first Speak: the home page frames this page, and the engine is a 2 MB download
 let run = 0, audioCtx = null, loaded = false, clickAt = 0, loadStart = 0, nextStart = 0, audioSeconds = 0, first = true;
 
 function finish(message) {
@@ -11,7 +11,7 @@ function finish(message) {
   stopBtn.disabled = true;
 }
 
-worker.onmessage = ({ data }) => {
+function onMessage({ data }) {
   // Ignore late messages from a stopped run. Download progress is shared by all runs,
   // so show it whenever something is running.
   if (data.type === "progress" ? stopBtn.disabled : data.run !== run) return;
@@ -56,12 +56,16 @@ worker.onmessage = ({ data }) => {
       finish("Something went wrong: " + data.message);
       break;
   }
-};
-worker.onerror = (e) => finish("The speech engine failed to start: " + e.message);
+}
 
 speakBtn.addEventListener("click", () => {
   const text = $("text").value.trim();
   if (!text) { status.textContent = "Type some text first."; return; }
+  if (!worker) {
+    worker = new Worker("/lilt/worker.js", { type: "module" });
+    worker.onmessage = onMessage;
+    worker.onerror = (e) => finish("The speech engine failed to start: " + e.message);
+  }
   speakBtn.disabled = true;
   stopBtn.disabled = false;
   audioCtx?.close();
