@@ -42,8 +42,9 @@
               </select>
               <button id="speak" class="plaque-button">Speak</button>
               <button id="stop" class="quiet-button" type="button" disabled>Stop</button>
-              <p id="status" class="how" role="status" aria-live="polite">The model (about 88 MB) downloads on your first click and is cached after that.</p>
+              <p id="status" class="how" role="status" aria-live="polite">The model (92 MB) downloads on your first click and is cached after that.</p>
               <progress id="progress" max="100" value="0" hidden></progress>
+              <p class="how">The browser version is slower than the desktop app, which runs at 3.5× real time. Expect pauses between sentences.</p>
             </dd>
             <dt>Measured on your device</dt>
             <dd>
@@ -60,7 +61,7 @@
           <h2 id="differs">How this page differs from the app</h2>
           <dl>
             <dt>Model size</dt>
-            <dd>The browser uses the 8-bit quantized model (88 MB). The app uses the full-precision model (326 MB), which sounds a little cleaner.</dd>
+            <dd>The browser uses the 8-bit quantized model (92 MB). The app uses the full-precision model (326 MB), which sounds a little cleaner.</dd>
             <dt>Pronunciation</dt>
             <dd>This page converts text to phonemes with eSpeak. The app uses a vendored, English-only Misaki dictionary with no eSpeak fallback, so some words come out differently.</dd>
             <dt>Speed</dt>
@@ -86,20 +87,14 @@
             <dd>Python, PySide6, ONNX Runtime, Kokoro-82M, PyInstaller, Inno Setup</dd>
             <dt>Measured</dt>
             <dd>
-              <p class="scale-key">One scale: before is the full length.</p>
+              <p class="scale-key">Before is the full length.</p>
               <p class="scale-key key-row"><span class="key-pair"><span class="key before"></span>before</span> <span class="key-pair"><span class="key after"></span>after</span></p>
               <ul class="bars">
                 <li style="--r: 0.0885">
-                  <span class="bar-label">Click to audible, 100 words</span>
+                  <span class="bar-label">Time to first audio</span>
                   <span class="bar-figures"><s>10.4 s</s> 0.92 s</span>
                   <span class="bar" aria-hidden="true"><span></span></span>
                   <span class="how">by streaming sentence chunks while later ones generate</span>
-                </li>
-                <li style="--r: 0.1874">
-                  <span class="bar-label">Idle memory</span>
-                  <span class="bar-figures"><s>699 MB</s> 131 MB</span>
-                  <span class="bar" aria-hidden="true"><span></span></span>
-                  <span class="how">by loading the model on the first keystroke</span>
                 </li>
               </ul>
               <ul class="facts">
