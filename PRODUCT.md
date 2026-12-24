@@ -33,7 +33,7 @@ Recruiters skim; engineers click through to demos and GitHub.
 
 ## Evidence on Hand
 Measured project facts (from each project's RESUME_METRICS / README):
-- Lilt: 3.5× real time on a laptop CPU; time to first audio 10.4 s → 0.92 s; idle memory 699 → 131 MB (−81%);
+- Lilt: 3.5× real time on a laptop CPU; time to first audio 10.4 s → 0.92 s;
   zero network calls (socket-blocked test); 2.4% WER over 100 sentences.
 - GrowthLoop: 7 MCP tools over stdio and OAuth Streamable HTTP; one service layer behind 100% of REST and MCP;
   287 passing tests (260 pytest, 27 Playwright).

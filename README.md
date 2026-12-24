@@ -5,7 +5,7 @@ Static site on Cloudflare Pages, plus the Lilt browser demo. No build step.
 - `public/`: the site. `index.html` is the project list; `lilt/` is the text-to-speech demo.
 - `public/vendor/`: kokoro-js 1.2.1 (`kokoro.web.js`) and the matching ONNX Runtime wasm from `@huggingface/transformers` 3.5.1. They're self-hosted so the page doesn't load anything from a CDN.
 - `functions/models/[[path]].js`: a Pages Function that serves model and voice files from the R2 bucket `portfolio-models` at `/models/...`.
-- `scripts/upload-model.sh`: downloads the pinned Kokoro files (88 MB q8 model, 6 voices) and puts them in R2.
+- `scripts/upload-model.sh`: downloads the pinned Kokoro files (92 MB q8 model, 6 voices) and puts them in R2.
 
 ## How the demo loads the model
 

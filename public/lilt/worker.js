@@ -22,26 +22,30 @@ self.onmessage = async ({ data }) => {
   if (data.type === "stop") { runId++; return; }
   const myRun = ++runId;
   try {
+    const start = performance.now();
     const { KokoroTTS, TextSplitterStream } = await kokoro;
-    const firstLoad = !loading;
     loading ??= KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
       dtype: "q8",
       device: "wasm",
       progress_callback: (p) => {
         if (p.status === "progress" && p.file.endsWith(".onnx")) self.postMessage({ run: data.run, type: "progress", loaded: p.loaded, total: p.total });
       },
-    }).catch((err) => { loading = null; throw err; }); // allow a retry after a failed download
-    const tts = await loading;
-    if (myRun !== runId) return;
-    if (firstLoad) self.postMessage({ run: data.run, type: "loaded" });
+    }).then((tts) => ({ tts, seconds: (performance.now() - start) / 1000 }), (err) => { loading = null; throw err; }); // allow a retry after a failed download
+    const { tts, seconds } = await loading;
+    if (myRun !== runId || data.type === "load") return;
+    self.postMessage({ run: data.run, type: "loaded", seconds });
     // kokoro-js 1.2.1 never closes the splitter it makes for a plain string, so the last
     // sentence never flushes and the loop hangs. Passing our own closed splitter avoids that.
-    const splitter = new TextSplitterStream();
-    splitter.push(data.text);
-    splitter.close();
-    for await (const { audio } of tts.stream(splitter, { voice: data.voice })) {
-      if (myRun !== runId) return; // stopped or superseded
-      self.postMessage({ run: data.run, type: "chunk", samples: audio.audio, rate: audio.sampling_rate }, [audio.audio.buffer]);
+    // A long first sentence is cut at its first comma, so sound starts sooner.
+    const cut = /^[^.!?\n]{15,}?[,;:]\s/.exec(data.text)?.[0].length ?? 0;
+    for (const part of [data.text.slice(0, cut), data.text.slice(cut)].filter(Boolean)) {
+      const splitter = new TextSplitterStream();
+      splitter.push(part);
+      splitter.close();
+      for await (const { audio } of tts.stream(splitter, { voice: data.voice })) {
+        if (myRun !== runId) return; // stopped or superseded
+        self.postMessage({ run: data.run, type: "chunk", samples: audio.audio, rate: audio.sampling_rate }, [audio.audio.buffer]);
+      }
     }
     if (myRun === runId) self.postMessage({ run: data.run, type: "done" });
   } catch (err) {

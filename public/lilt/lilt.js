@@ -2,7 +2,13 @@ const $ = (id) => document.getElementById(id);
 const speakBtn = $("speak"), stopBtn = $("stop"), status = $("status"), progress = $("progress");
 
 let worker = null; // started on the first Speak: the home page frames this page, and the engine is a 2 MB download
-let run = 0, audioCtx = null, loaded = false, clickAt = 0, loadStart = 0, nextStart = 0, audioSeconds = 0, first = true;
+let run = 0, audioCtx = null, loaded = false, clickAt = 0, nextStart = 0, audioSeconds = 0, first = true;
+
+function startEngine() {
+  worker = new Worker("/lilt/worker.js", { type: "module" });
+  worker.onmessage = onMessage;
+  worker.onerror = (e) => finish("The speech engine failed to start: " + e.message);
+}
 
 function finish(message) {
   status.textContent = message;
@@ -24,7 +30,7 @@ function onMessage({ data }) {
     case "loaded":
       loaded = true;
       progress.hidden = true;
-      $("m-load").textContent = ((performance.now() - loadStart) / 1000).toFixed(1) + " s";
+      if ($("m-load").textContent === "–") $("m-load").textContent = data.seconds.toFixed(1) + " s"; // keep the first load; reloads after Stop come from the cache
       clickAt = performance.now(); // time to first audio is measured from when the model is ready
       status.textContent = "Generating…";
       break;
@@ -61,24 +67,29 @@ function onMessage({ data }) {
 speakBtn.addEventListener("click", () => {
   const text = $("text").value.trim();
   if (!text) { status.textContent = "Type some text first."; return; }
-  if (!worker) {
-    worker = new Worker("/lilt/worker.js", { type: "module" });
-    worker.onmessage = onMessage;
-    worker.onerror = (e) => finish("The speech engine failed to start: " + e.message);
-  }
+  if (!worker) startEngine();
   speakBtn.disabled = true;
   stopBtn.disabled = false;
   audioCtx?.close();
   audioCtx = new AudioContext(); // created on the click so browsers allow playback
   nextStart = 0; audioSeconds = 0; first = true;
-  clickAt = loadStart = performance.now();
+  $("m-first").textContent = $("m-rtf").textContent = "–"; // the last run's numbers
+  clickAt = performance.now();
   status.textContent = loaded ? "Generating…" : "Loading model…";
   worker.postMessage({ type: "speak", run: ++run, text, voice: $("voice").value });
 });
 
 stopBtn.addEventListener("click", () => {
   run++;
-  worker.postMessage({ type: "stop" });
+  if (loaded) {
+    // The engine can't hear a message while it generates, so end it and get a fresh one ready.
+    worker.terminate();
+    loaded = false;
+    startEngine();
+    worker.postMessage({ type: "load" });
+  } else {
+    worker.postMessage({ type: "stop" }); // keep a download that is under way
+  }
   audioCtx?.close();
   audioCtx = null;
   finish("Stopped.");

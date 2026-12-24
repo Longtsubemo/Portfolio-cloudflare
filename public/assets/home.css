@@ -65,7 +65,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 h1 {
   font-weight: 800; font-stretch: 72%; text-transform: uppercase;
-  font-size: clamp(3.25rem, 8.4vw, 6rem); line-height: 0.9; letter-spacing: -0.01em;
+  font-size: min(14vw, clamp(3.25rem, 8.4vw, 6rem)); line-height: 0.9; letter-spacing: -0.01em;
 }
 .statement { margin-top: calc(var(--grid) * 3); font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 500; line-height: 1.2; }
 .intro { margin-top: calc(var(--grid) * 2); max-width: 46ch; color: var(--vinyl-soft); }
@@ -75,7 +75,7 @@ h1 {
 .plan { background: var(--stock); color: var(--ink); padding: calc(var(--grid) * 3); box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px -12px rgba(0,0,0,.45); }
 .plan-title { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding-bottom: calc(var(--grid) * 1.5); border-bottom: 1px solid var(--rule); }
 .plan-title span { font-weight: 500; color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
-.building { margin-top: calc(var(--grid) * 2.5); background: var(--ink); padding: 4px; display: grid; gap: 4px; }
+.building { container-type: inline-size; margin-top: calc(var(--grid) * 2.5); background: var(--ink); padding: 4px; display: grid; gap: 4px; }
 .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
 .rooms .room { position: relative; min-height: 136px; }
 .rooms .room a {
@@ -95,7 +95,7 @@ h1 {
 .here::before { content: ""; width: 8px; height: 8px; background: var(--brass-ink); transform: rotate(45deg); }
 .rooms .room a:hover { filter: brightness(1.18); }
 .room-no { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; font-stretch: 72%; line-height: 1; color: #d4ab52; font-variant-numeric: tabular-nums; }
-.room-name { margin-top: 6px; font-weight: 700; line-height: 1.15; }
+.room-name { margin-top: 6px; font-size: clamp(0.8125rem, 4.8cqi, 1.0625rem); font-weight: 700; font-stretch: 72%; line-height: 1.15; }
 .room-what { font-size: 0.875rem; color: var(--vinyl-soft); }
 .room-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: auto; padding-bottom: 8px; }
 .on-view { font-size: 0.75rem; font-weight: 600; color: var(--vinyl-soft); }
@@ -168,7 +168,6 @@ h1 {
 .bar { grid-column: 1 / -1; height: 12px; position: relative; }
 .bar span { position: absolute; inset: 0 auto 0 0; width: calc(var(--r) * 100%); min-width: 3px; background: var(--brass); }
 .bars.measure .bar span { animation: measure 1.4s cubic-bezier(.16,1,.3,1) both; }
-.bars.measure li:nth-child(2) .bar span { animation-delay: .15s; }
 @keyframes measure { from { width: 100%; } to { width: calc(var(--r) * 100%); } }
 .bars .how { grid-column: 1 / -1; }
 
@@ -218,6 +217,7 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
   .plan { padding: calc(var(--grid) * 2); }
   .building { margin-top: calc(var(--grid) * 1.5); }
   .rooms .room { min-height: 104px; }
+  .rooms .room a { padding: calc(var(--grid) * 1.5) var(--grid); }
   .room-what { display: none; }
   .plaque-button { margin-top: calc(var(--grid) * 1.5); }
   .placard { padding: calc(var(--grid) * 3); }
