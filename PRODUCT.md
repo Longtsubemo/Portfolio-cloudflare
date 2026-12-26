@@ -29,7 +29,7 @@ Recruiters skim; engineers click through to demos and GitHub.
 - Static HTML/CSS on Cloudflare Pages (free plan); no build step, no framework.
 - Must stay free to host: no paid services, no heavy third-party scripts.
 - Pages linked from the home page: /lilt/ (in-browser TTS demo), GrowthLoop dashboard + MCP endpoint,
-  AI Career Copilot demo (Workers URLs under randomtools.workers.dev).
+  AI Career Copilot demo (Workers URLs under longtsu.workers.dev).
 
 ## Evidence on Hand
 Measured project facts (from each project's RESUME_METRICS / README):
